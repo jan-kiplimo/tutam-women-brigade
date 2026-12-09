@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUTAM Women Brigade | Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>TUTAM Women Brigade</h1>
+</header>
+
+<main class="admin-dashboard">
+
+    <!-- ADMIN LOGIN -->
+    <div class="admin-login" id="adminLoginSection">
+        <h2>Administrator Login</h2>
+
+        <form id="adminLoginForm">
+            <label for="adminEmail">Email Address</label>
+            <input type="email" id="adminEmail" required>
+
+            <label for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" required>
+
+            <button type="submit">Log In</button>
+            <p id="adminMessage"></p>
+        </form>
+    </div>
+
+    <!-- DASHBOARD: HIDDEN UNTIL LOGIN -->
+    <section id="adminPanel" hidden>
+
+        <h2>Membership Overview</h2>
+
+        <div class="admin-stats">
+            <div class="admin-card">
+                <h3>Total Applications</h3>
+                <p id="totalApplications">0</p>
+            </div>
+            <div class="admin-card">
+                <h3>Pending</h3>
+                <p id="pendingApplications">0</p>
+            </div>
+            <div class="admin-card">
+                <h3>Approved</h3>
+                <p id="approvedApplications">0</p>
+            </div>
+            <div class="admin-card">
+                <h3>Rejected</h3>
+                <p id="rejectedApplications">0</p>
+            </div>
+        </div>
+
+        <h2>Membership by Location</h2>
+
+        <div class="admin-stats">
+            <div class="admin-card">
+                <h3>Counties Represented</h3>
+                <p id="countyCount">0</p>
+            </div>
+            <div class="admin-card">
+                <h3>Constituencies Represented</h3>
+                <p id="constituencyCount">0</p>
+            </div>
+            <div class="admin-card">
+                <h3>Wards Represented</h3>
+                <p id="wardCount">0</p>
+            </div>
+        </div>
+
+        <div id="locationStatistics"></div>
+
+        <h2>County Membership Breakdown</h2>
+        <div id="countyBreakdown"></div>
+
+        <h2>Membership Applications</h2>
+
+        <h2>Bulk Application Management</h2>
+
+        <div class="admin-bulk-actions">
+            <p>Select pending applications to approve them together.</p>
+
+            <label>
+                <input type="checkbox" id="selectAllPending">
+                Select all pending applications
+            </label>
+
+            <button type="button" id="approveSelected">
+                Approve Selected
+            </button>
+
+            <button type="button" id="approveAllPending">
+                Approve All Pending
+            </button>
+
+            <button type="button" id="deleteRejected">
+                Delete Rejected Applications
+            </button>
+
+            <p id="bulkActionMessage" aria-live="polite"></p>
+        </div>
+
+        <input
+            type="text"
+            id="memberSearch"
+            placeholder="Search by name, county, constituency or ward..."
+        >
+
+        <select id="statusFilter">
+            <option value="all">All Applications</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+        </select>
+
+        <label for="startDate">From:</label>
+        <input type="date" id="startDate">
+
+        <label for="endDate">To:</label>
+        <input type="date" id="endDate">
+
+        <button id="exportApplications">
+            Export Members to CSV
+        </button>
+
+        <div id="applicationsList"></div>
+
+        <button id="adminLogout">Log Out</button>
+
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
